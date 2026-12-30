@@ -1,0 +1,31 @@
+% 不改写模板的版芯、章节、页眉、题注、文献样式或正文用字。
+\usepackage{array,ragged2e,placeins,needspace}
+\usepackage{graphicx}
+\ifdefined\fpeval\else\usepackage{xfp}\fi
+\usepackage{siunitx}
+\usepackage{url}
+\usetikzlibrary{calc,arrows.meta,patterns,decorations.pathreplacing,positioning,shapes.geometric}
+% 图中的文字使用无衬线体，在没有该字体的机器上跟随 ctex。
+\IfFontExistsTF{Microsoft YaHei}{\newCJKfontfamily\figface{Microsoft YaHei}}{\newcommand{\figface}{\heiti}}
+\newcommand{\ThesisTitle}{面向光热性能权衡的中小学教室优化设计研究}
+\newcommand{\ThesisSub}{以河南省寒冷地区为例}
+\hypersetup{pdftitle={面向光热性能权衡的中小学教室优化设计研究——以河南省寒冷地区为例},
+  pdfsubject={建筑学专业学位论文},pdfauthor={},pdfcreator={XeLaTeX},pdfkeywords={中小学教室，光热性能，优化设计，代理模型，设计决策},
+  pdfdisplaydoctitle=true,bookmarksopen=false,hidelinks}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\tabstyle}{\wuhao[1.36]\setlength{\tabcolsep}{4bp}\renewcommand{\arraystretch}{1.21}}
+\newcommand{\smnote}[1]{\par\vspace{3bp}\begin{minipage}{\linewidth}\xiaowu[1.4]\noindent #1\end{minipage}}
+\newcommand{\source}[1]{\par\vspace{2bp}{\xiaowu[1.4]#1\par}}
+\newcommand{\figref}[1]{图\ref{fig:#1}}
+\newcommand{\tabref}[1]{表\ref{tab:#1}}
+\newcommand{\eqn}[1]{式\eqref{eq:#1}}
+\newcommand{\keyline}[1]{\par\Needspace{3\baselineskip}\noindent{\heiti #1}\quad\ignorespaces}
+\newcommand{\art}[4][htbp]{\begin{figure}[#1]\centering
+  \input{figures/#2.tex}\par
+  \caption{#3}\label{fig:#2}\source{#4}
+\end{figure}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\indic}{\mathbf{1}}
+\input{figures/palette}

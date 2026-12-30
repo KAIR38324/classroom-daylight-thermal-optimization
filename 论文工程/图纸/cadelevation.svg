@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="145.6mm" height="81.4mm" viewBox="0 0 145.6 81.4" fill="none" stroke-linecap="butt" stroke-linejoin="miter" font-family="Arial, &apos;Microsoft YaHei&apos;, &apos;Noto Sans CJK SC&apos;, sans-serif" xml:lang="zh-CN">
+<title>普通教室分析试例南立面，省略水平遮阳板</title>
+<desc>原点纸面坐标 (26.8, 55.8) mm，向右为正横轴，向上为正纵轴。图纸比例 1:100，尺寸单位为毫米，标高单位为米。</desc>
+<g id="A-PROFILE" inkscape:groupmode="layer" inkscape:label="A-PROFILE 可见轮廓">
+<g inkscape:label="南立面外轮廓及楼板边缘">
+<polygon points="24.8,18.2 115.8,18.2 115.8,57.4 24.8,57.4" stroke="#15191C" stroke-width="0.38" fill="none"/>
+<polyline points="24.8,19.8 115.8,19.8" stroke="#15191C" stroke-width="0.215" fill="none"/>
+<polyline points="24.8,55.8 115.8,55.8" stroke="#15191C" stroke-width="0.215" fill="none"/>
+</g></g>
+<g id="A-GLAZ" inkscape:groupmode="layer" inkscape:label="A-GLAZ 门窗及横竖梃">
+<g inkscape:label="C1 南向窗，洞口宽 1450 高 2100" data-cad-block="ELEV_C1" data-pin-mm="725,900">
+<polygon points="34.05,25.8 48.55,25.8 48.55,46.8 34.05,46.8" stroke="#15191C" stroke-width="0.295" fill="none"/>
+<polygon points="34.69,26.44 40.96,26.44 40.96,30.16 34.69,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="35.03,26.78 40.62,26.78 40.62,29.82 35.03,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="34.69,30.84 40.96,30.84 40.96,46.16 34.69,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="35.03,31.18 40.62,31.18 40.62,45.82 35.03,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="36.645,38.52 39.005,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="37.595,38.42 39.045,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polygon points="41.64,26.44 47.91,26.44 47.91,30.16 41.64,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="41.98,26.78 47.57,26.78 47.57,29.82 41.98,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="41.64,30.84 47.91,30.84 47.91,46.16 41.64,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="41.98,31.18 47.57,31.18 47.57,45.82 41.98,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="43.595,38.52 45.955,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="44.545,38.42 45.995,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="33.69,47.19 48.91,47.19" stroke="#15191C" stroke-width="0.18" fill="none"/>
+<polyline points="33.69,47.19 33.69,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+<polyline points="48.91,47.19 48.91,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+</g>
+<g inkscape:label="C1 南向窗，洞口宽 1450 高 2100" data-cad-block="ELEV_C1" data-pin-mm="3625,900">
+<polygon points="63.05,25.8 77.55,25.8 77.55,46.8 63.05,46.8" stroke="#15191C" stroke-width="0.295" fill="none"/>
+<polygon points="63.69,26.44 69.96,26.44 69.96,30.16 63.69,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="64.03,26.78 69.62,26.78 69.62,29.82 64.03,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="63.69,30.84 69.96,30.84 69.96,46.16 63.69,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="64.03,31.18 69.62,31.18 69.62,45.82 64.03,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="65.645,38.52 68.005,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="66.595,38.42 68.045,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polygon points="70.64,26.44 76.91,26.44 76.91,30.16 70.64,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="70.98,26.78 76.57,26.78 76.57,29.82 70.98,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="70.64,30.84 76.91,30.84 76.91,46.16 70.64,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="70.98,31.18 76.57,31.18 76.57,45.82 70.98,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="72.595,38.52 74.955,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="73.545,38.42 74.995,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="62.69,47.19 77.91,47.19" stroke="#15191C" stroke-width="0.18" fill="none"/>
+<polyline points="62.69,47.19 62.69,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+<polyline points="77.91,47.19 77.91,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+</g>
+<g inkscape:label="C1 南向窗，洞口宽 1450 高 2100" data-cad-block="ELEV_C1" data-pin-mm="6525,900">
+<polygon points="92.05,25.8 106.55,25.8 106.55,46.8 92.05,46.8" stroke="#15191C" stroke-width="0.295" fill="none"/>
+<polygon points="92.69,26.44 98.96,26.44 98.96,30.16 92.69,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="93.03,26.78 98.62,26.78 98.62,29.82 93.03,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="92.69,30.84 98.96,30.84 98.96,46.16 92.69,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="93.03,31.18 98.62,31.18 98.62,45.82 93.03,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="94.645,38.52 97.005,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="95.595,38.42 97.045,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polygon points="99.64,26.44 105.91,26.44 105.91,30.16 99.64,30.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="99.98,26.78 105.57,26.78 105.57,29.82 99.98,29.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polygon points="99.64,30.84 105.91,30.84 105.91,46.16 99.64,46.16" stroke="#15191C" stroke-width="0.185" fill="none"/>
+<polygon points="99.98,31.18 105.57,31.18 105.57,45.82 99.98,45.82" stroke="#4A5054" stroke-width="0.118" fill="none"/>
+<polyline points="101.595,38.52 103.955,35.88" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="102.545,38.42 103.995,36.79" stroke="#777E82" stroke-width="0.126" fill="none"/>
+<polyline points="91.69,47.19 106.91,47.19" stroke="#15191C" stroke-width="0.18" fill="none"/>
+<polyline points="91.69,47.19 91.69,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+<polyline points="106.91,47.19 106.91,46.8" stroke="#15191C" stroke-width="0.15" fill="none"/>
+</g></g>
+<g id="A-GRID" inkscape:groupmode="layer" inkscape:label="A-GRID 轴线与轴号">
+<g inkscape:label="定位轴 1">
+<polyline points="25.8,57.4 25.8,74.33" stroke="#4A5054" stroke-width="0.135" fill="none" stroke-dasharray="4.8 1 0.7 1"/>
+</g>
+<g inkscape:label="轴号 1">
+<circle cx="25.8" cy="77.38" r="3.05" stroke="#15191C" stroke-width="0.21" fill="none"/>
+<text transform="translate(25.8 77.38)" x="0" y="1.077" font-family="Arial, Helvetica, sans-serif" font-size="3.034" font-weight="400" fill="#15191C" text-anchor="middle">1</text>
+</g>
+<g inkscape:label="定位轴 2">
+<polyline points="114.8,57.4 114.8,74.33" stroke="#4A5054" stroke-width="0.135" fill="none" stroke-dasharray="4.8 1 0.7 1"/>
+</g>
+<g inkscape:label="轴号 2">
+<circle cx="114.8" cy="77.38" r="3.05" stroke="#15191C" stroke-width="0.21" fill="none"/>
+<text transform="translate(114.8 77.38)" x="0" y="1.077" font-family="Arial, Helvetica, sans-serif" font-size="3.034" font-weight="400" fill="#15191C" text-anchor="middle">2</text>
+</g></g>
+<g id="A-ANNO-DIM" inkscape:groupmode="layer" inkscape:label="A-ANNO-DIM 线性尺寸">
+<g inkscape:label="900">
+<polyline points="15.3,55.8 15.3,46.8" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="24.25,55.8 14.3,55.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,56.56 16.06,55.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="24.25,46.8 14.3,46.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,47.56 16.06,46.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(13.4 51.3) rotate(-90)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">900</text>
+</g>
+<g inkscape:label="2100">
+<polyline points="15.3,46.8 15.3,25.8" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="24.25,46.8 14.3,46.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,47.56 16.06,46.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="24.25,25.8 14.3,25.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,26.56 16.06,25.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(13.4 36.3) rotate(-90)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">2100</text>
+</g>
+<g inkscape:label="600">
+<polyline points="15.3,25.8 15.3,19.8" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="24.25,25.8 14.3,25.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,26.56 16.06,25.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="24.25,19.8 14.3,19.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="14.54,20.56 16.06,19.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(13.4 22.8) rotate(-90)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">600</text>
+</g>
+<g inkscape:label="3600">
+<polyline points="7.65,55.8 7.65,19.8" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="13.73,55.8 6.65,55.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="6.89,56.56 8.41,55.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="13.73,19.8 6.65,19.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="6.89,20.56 8.41,19.04" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(5.75 37.8) rotate(-90)" x="0" y="0.943" font-family="Arial, Helvetica, sans-serif" font-size="2.656" font-weight="400" fill="#15191C" text-anchor="middle">3600</text>
+</g>
+<g inkscape:label="1550">
+<polyline points="25.8,12.31 41.3,12.31" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="25.8,17.65 25.8,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="25.04,13.07 26.56,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="41.3,17.65 41.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="40.54,13.07 42.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(33.55 10.41)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1550</text>
+</g>
+<g inkscape:label="2900">
+<polyline points="41.3,12.31 70.3,12.31" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="41.3,17.65 41.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="40.54,13.07 42.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="70.3,17.65 70.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="69.54,13.07 71.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(55.8 10.41)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">2900</text>
+</g>
+<g inkscape:label="2900">
+<polyline points="70.3,12.31 99.3,12.31" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="70.3,17.65 70.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="69.54,13.07 71.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="99.3,17.65 99.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="98.54,13.07 100.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(84.8 10.41)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">2900</text>
+</g>
+<g inkscape:label="1550">
+<polyline points="99.3,12.31 114.8,12.31" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="99.3,17.65 99.3,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="98.54,13.07 100.06,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="114.8,17.65 114.8,11.31" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="114.04,13.07 115.56,11.55" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(107.05 10.41)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1550</text>
+</g>
+<g inkscape:label="8900">
+<polyline points="25.8,5.82 114.8,5.82" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="25.8,10.76 25.8,4.82" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="25.04,6.58 26.56,5.06" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="114.8,10.76 114.8,4.82" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="114.04,6.58 115.56,5.06" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(70.3 3.92)" x="0" y="0.947" font-family="Arial, Helvetica, sans-serif" font-size="2.667" font-weight="400" fill="#15191C" text-anchor="middle">8900</text>
+</g>
+<g inkscape:label="925">
+<polyline points="24.8,63.55 34.05,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="24.8,57.95 24.8,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="24.04,64.31 25.56,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="34.05,57.95 34.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="33.29,64.31 34.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(29.425 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">925</text>
+</g>
+<g inkscape:label="1450">
+<polyline points="34.05,63.55 48.55,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="34.05,57.95 34.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="33.29,64.31 34.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="48.55,57.95 48.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="47.79,64.31 49.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(41.3 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1450</text>
+</g>
+<g inkscape:label="1450">
+<polyline points="48.55,63.55 63.05,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="48.55,57.95 48.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="47.79,64.31 49.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="63.05,57.95 63.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="62.29,64.31 63.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(55.8 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1450</text>
+</g>
+<g inkscape:label="1450">
+<polyline points="63.05,63.55 77.55,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="63.05,57.95 63.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="62.29,64.31 63.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="77.55,57.95 77.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="76.79,64.31 78.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(70.3 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1450</text>
+</g>
+<g inkscape:label="1450">
+<polyline points="77.55,63.55 92.05,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="77.55,57.95 77.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="76.79,64.31 78.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="92.05,57.95 92.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="91.29,64.31 92.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(84.8 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1450</text>
+</g>
+<g inkscape:label="1450">
+<polyline points="92.05,63.55 106.55,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="92.05,57.95 92.05,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="91.29,64.31 92.81,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="106.55,57.95 106.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="105.79,64.31 107.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(99.3 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">1450</text>
+</g>
+<g inkscape:label="925">
+<polyline points="106.55,63.55 115.8,63.55" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="106.55,57.95 106.55,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="105.79,64.31 107.31,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="115.8,57.95 115.8,64.55" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="115.04,64.31 116.56,62.79" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(111.175 61.65)" x="0" y="0.895" font-family="Arial, Helvetica, sans-serif" font-size="2.522" font-weight="400" fill="#15191C" text-anchor="middle">925</text>
+</g>
+<g inkscape:label="9100">
+<polyline points="24.8,70.2 115.8,70.2" stroke="#15191C" stroke-width="0.13" fill="none"/>
+<polyline points="24.8,65.1 24.8,71.2" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="24.04,70.96 25.56,69.44" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<polyline points="115.8,65.1 115.8,71.2" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="115.04,70.96 116.56,69.44" stroke="#15191C" stroke-width="0.27" fill="none"/>
+<text transform="translate(70.3 68.3)" x="0" y="0.947" font-family="Arial, Helvetica, sans-serif" font-size="2.667" font-weight="400" fill="#15191C" text-anchor="middle">9100</text>
+</g></g>
+<g id="A-ANNO-ELEV" inkscape:groupmode="layer" inkscape:label="A-ANNO-ELEV 标高">
+<g inkscape:label="+3.600">
+<polyline points="116.32,19.8 128.28,19.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="126.48,18 128.28,19.8 130.08,18" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polyline points="126.48,18 139.28,18" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(139.08 16.45)" x="0" y="0.902" font-family="Arial, Helvetica, sans-serif" font-size="2.54" font-weight="400" fill="#15191C" text-anchor="end">+3.600</text>
+</g>
+<g inkscape:label="+3.000">
+<polyline points="116.32,25.8 128.28,25.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="126.48,24 128.28,25.8 130.08,24" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polyline points="126.48,24 139.28,24" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(139.08 22.45)" x="0" y="0.902" font-family="Arial, Helvetica, sans-serif" font-size="2.54" font-weight="400" fill="#15191C" text-anchor="end">+3.000</text>
+</g>
+<g inkscape:label="+2.530">
+<polyline points="116.32,30.5 128.28,30.5" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="126.48,28.7 128.28,30.5 130.08,28.7" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polyline points="126.48,28.7 139.28,28.7" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(139.08 27.15)" x="0" y="0.902" font-family="Arial, Helvetica, sans-serif" font-size="2.54" font-weight="400" fill="#15191C" text-anchor="end">+2.530</text>
+</g>
+<g inkscape:label="+0.900">
+<polyline points="116.32,46.8 128.28,46.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="126.48,45 128.28,46.8 130.08,45" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polyline points="126.48,45 139.28,45" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(139.08 43.45)" x="0" y="0.902" font-family="Arial, Helvetica, sans-serif" font-size="2.54" font-weight="400" fill="#15191C" text-anchor="end">+0.900</text>
+</g>
+<g inkscape:label="±0.000">
+<polyline points="116.32,55.8 128.28,55.8" stroke="#4A5054" stroke-width="0.105" fill="none"/>
+<polyline points="126.48,54 128.28,55.8 130.08,54" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polyline points="126.48,54 139.28,54" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(139.08 52.45)" x="0" y="0.902" font-family="Arial, Helvetica, sans-serif" font-size="2.54" font-weight="400" fill="#15191C" text-anchor="end">±0.000</text>
+</g></g>
+<g id="A-ANNO-TEXT" inkscape:groupmode="layer" inkscape:label="A-ANNO-TEXT 文字与引线">
+<g inkscape:label="窗号 C1">
+<text transform="translate(41.3 22.8)" x="0" y="0.939" font-family="Arial, Helvetica, sans-serif" font-size="2.646" font-weight="400" fill="#15191C" text-anchor="middle">C1</text>
+<text transform="translate(70.3 22.8)" x="0" y="0.939" font-family="Arial, Helvetica, sans-serif" font-size="2.646" font-weight="400" fill="#15191C" text-anchor="middle">C1</text>
+<text transform="translate(99.3 22.8)" x="0" y="0.939" font-family="Arial, Helvetica, sans-serif" font-size="2.646" font-weight="400" fill="#15191C" text-anchor="middle">C1</text>
+</g></g>
+<g id="A-ANNO-REF" inkscape:groupmode="layer" inkscape:label="A-ANNO-REF 图例与比例">
+<g inkscape:label="图示比例尺">
+<text transform="translate(46.02 78)" x="0" y="0.964" font-family="Arial, Helvetica, sans-serif" font-size="2.716" font-weight="400" fill="#15191C" text-anchor="end">1:100</text>
+<polygon points="49.12,77.58 59.12,77.58 59.12,78.78 49.12,78.78" stroke="#15191C" stroke-width="0.16" fill="#15191C"/>
+<polygon points="59.12,77.58 69.12,77.58 69.12,78.78 59.12,78.78" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<polygon points="69.12,77.58 79.12,77.58 79.12,78.78 69.12,78.78" stroke="#15191C" stroke-width="0.16" fill="#15191C"/>
+<polyline points="49.12,77.28 49.12,79.13" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(49.12 75.66)" x="0" y="0.864" font-family="Arial, Helvetica, sans-serif" font-size="2.434" font-weight="400" fill="#15191C" text-anchor="middle">0</text>
+<polyline points="59.12,77.28 59.12,79.13" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(59.12 75.66)" x="0" y="0.864" font-family="Arial, Helvetica, sans-serif" font-size="2.434" font-weight="400" fill="#15191C" text-anchor="middle">1</text>
+<polyline points="69.12,77.28 69.12,79.13" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(69.12 75.66)" x="0" y="0.864" font-family="Arial, Helvetica, sans-serif" font-size="2.434" font-weight="400" fill="#15191C" text-anchor="middle">2</text>
+<polyline points="79.12,77.28 79.12,79.13" stroke="#15191C" stroke-width="0.16" fill="none"/>
+<text transform="translate(79.12 75.66)" x="0" y="0.864" font-family="Arial, Helvetica, sans-serif" font-size="2.434" font-weight="400" fill="#15191C" text-anchor="middle">3</text>
+<text transform="translate(81.17 75.7)" x="0" y="0.87" font-family="Arial, Helvetica, sans-serif" font-size="2.452" font-weight="400" fill="#15191C" text-anchor="start">m</text>
+</g>
+<g inkscape:label="视图说明">
+<text transform="translate(97.14 77.35)" x="0" y="0.852" font-family="&apos;Microsoft YaHei&apos;, &apos;Noto Sans CJK SC&apos;, sans-serif" font-size="2.621" font-weight="400" fill="#4A5054" text-anchor="middle">水平遮阳板未示</text>
+</g></g>
+</svg>

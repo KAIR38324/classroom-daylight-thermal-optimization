@@ -1,0 +1,20 @@
+% !TeX program = xelatex
+% !BIB program = bibtex
+% 郑州大学学位论文模板 tuxify/zzuthesis | master
+\documentclass[master]{zzuthesis}
+\usepackage{docutils}
+\graphicspath{{figures/}}
+\input{setup}
+\begin{document}
+\frontmatter
+\input{front/title}
+\tableofcontents
+\listoffigures
+\listoftables
+\mainmatter
+\input{chapters/ch01}
+\input{chapters/ch02}
+\backmatter
+\bibliographystyle{zzubib}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,4 @@
+season,declination_deg,sun_altitude_deg,projection_m,shade_height_m,desk_near_m,desk_far_index_m,beam_on_desk
+夏至,23.44,78.7233,0.6,2.1,0.0299,0,0
+春、秋分,0,55.2833,0.6,0.866,0.1039,0.9589,1
+冬至,-23.44,31.8433,0.6,0.3726,0.2415,3.0228,1

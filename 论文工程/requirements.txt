@@ -1,0 +1,6 @@
+# Tested on 64-bit Windows, CPython 3.13.13.
+# The basic build uses the standard library and a local TeX installation.
+PyMuPDF==1.28.0
+numpy==2.5.1
+ezdxf==1.4.4
+pikepdf==10.7.2

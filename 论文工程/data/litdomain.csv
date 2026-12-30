@@ -1,0 +1,4 @@
+source,city,prototype,wall_1,wall_2,wwr1_min_pct,wwr1_max_pct,wwr2_min_pct,wwr2_max_pct,step_pct_points_if_listed
+scSouth21,南京,中小学教室,B 侧,D 侧,20,80,20,80,10
+mtChen2026ZZ,郑州,中小学教室,南侧,北侧,20,30,15,30,
+mtMai2026Corridor,广州,高校教室,外侧,廊侧,20,50,20,50,5

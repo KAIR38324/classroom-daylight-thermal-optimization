@@ -1,0 +1,18 @@
+% 节选只调用原模板中文封面。省去校名、校徽、身份信息、声明、授权、摘要。
+\schoolcode{}\id{}\secretlevel{}
+\ctitle{面向光热性能权衡的\\中小学教室优化设计研究\\[.2em]——\ThesisSub}
+\cauthor{}\csupervisor{}\protitle{}\cdepartment{}\cdate{}
+\csubject{}\cmajor{建筑学}
+\pdfbookmark[0]{\ThesisTitle}{thesistitle}
+\makeatletter
+\begin{titlepage}
+\begingroup
+  \renewcommand{\includegraphics}[2][]{\relax}
+  % 原版顶栏 9em 空白线在本机超出版心。匿名栏短线不影响下方原有的 150pt 栏。
+  \NewCommandCopy\originalzzuline\zzu@underline
+  \renewcommand{\zzu@underline}[2][6em]{\ifstrequal{#1}{9em}{\originalzzuline[7em]{#2}}{\originalzzuline[#1]{#2}}}
+  \zzu@first@titlepage
+\endgroup
+\end{titlepage}
+\let\@tabular\zzu@tabular
+\makeatother

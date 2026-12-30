@@ -1,0 +1,16 @@
+{
+  "Overfull": 0,
+  "Underfull": 13,
+  "undefined": 0,
+  "Warning": 0,
+  "Missing character": 0,
+  "multiply defined": 0,
+  "loose_boxes": {
+    "line": 10,
+    "page": 3
+  },
+  "engine": "XeTeX 3.141592653-2.6-0.999997 (TeX Live 2025)",
+  "bib": "BibTeX 0.99d (TeX Live 2025)",
+  "references": 129,
+  "sha256": "cfc4501c5cb135c26d354c3a11cca0973d10bfdfec02af0acd85c2cd6e34148c"
+}

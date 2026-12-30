@@ -1,0 +1,5 @@
+source,scheme,wwr_B_percent,wwr_D_percent,projection_B_m,projection_D_m,TES_kWh,PT_percent,DI_percent
+scSouth21,基准,60,60,0,0,2433,33.9,88.0
+scSouth21,能耗优先,20,50,2,0.1,1622.2,59.3,80.7
+scSouth21,热舒适优先,20,60,2,0.1,2072.3,81.7,71.1
+scSouth21,采光优先,80,80,0.1,0.1,2389,72.3,92.2

@@ -1,0 +1,4 @@
+source,target,table_3_south_holdout_R2,table_3_north_holdout_R2,table_4_fivefold_mean_R2,table_4_fivefold_sd_R2
+mtChen2026ZZ,UDI,0.9094,0.9616,0.902,0.023
+mtChen2026ZZ,DGI,0.9526,0.9726,0.894,0.073
+mtChen2026ZZ,cEUI,0.7740,0.8597,0.390,0.041

@@ -1,0 +1,3 @@
+station,wmo,latitude_N,longitude_E,sha256_epw,url
+Zhengzhou,570830,34.71667,113.6500,e07b79010c14e980c2a720f8d082658e876da491f044777e2101f7f52eeac5eb,https://climate.onebuilding.org/WMO_Region_2_Asia/CHN_China/HA_Henan/CHN_HA_Zhengzhou.570830_CSWD.zip
+Anyang,538980,36.05000,114.4000,013187c192af4a7399cc81e911b88d2304d3db8f37a0837d97b1c58d9aa76852,https://climate.onebuilding.org/WMO_Region_2_Asia/CHN_China/HA_Henan/CHN_HA_Anyang.538980_CSWD.zip
