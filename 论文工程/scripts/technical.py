@@ -18,8 +18,19 @@ def two_panels(name, title_a, title_b):
     f = Fig(name, 82.2)
     for x, tag, title in [(LEFT, 'a', title_a), (RIGHT, 'b', title_b)]:
         f.head(x, 2.1, tag, title, SPAN)
+        f.box(x, 7.28, SPAN, 6.78, 'Fog')
+        f.hl(14.06, x, x+SPAN, 'Hair', .36)
         f.hl(68.3, x, x + SPAN, 'Hair', .42)
     return f
+
+
+def precision_axes(f, X, Y, xmin, xmax, yvals, xminor):
+    """Major ordinate marks and midway abscissa ticks for reading a printed chart."""
+    for value in yvals:
+        f.hl(Y(value), X(xmin)-.90, X(xmin), 'Muted', .49)
+    for value in xminor:
+        f.vl(X(value), BOTTOM, BOTTOM+.59, 'Muted', .47)
+    f.hl(BOTTOM, X(xmin), X(xmax), 'Muted', .55)
 
 
 class SignedTick(float):
@@ -102,9 +113,10 @@ def connection(f, a, b, ra, rb, highlight):
     start = a[0] + ux * ra, a[1] + uy * ra
     end = b[0] - ux * (rb + .32), b[1] - uy * (rb + .32)
     if highlight:
-        f.arrow(start, end, 'Sky', .82, size=1.42)
+        f.seg(start, end, 'white', 1.72)
+        f.arrow(start, end, 'Sky', .97, size=1.46)
     else:
-        f.arrow(start, end, 'Hair', .43, size=1.18)
+        f.arrow(start, end, 'Hair!89', .45, size=1.18)
 
 
 def neural_network(f):
@@ -113,7 +125,9 @@ def neural_network(f):
     hidden = [(39.6, y) for y in (19.7, 27.9, 36.1, 44.3, 52.5)]
     output = (61.2, 36.1)
     for x, title in [(17.4, '设计输入'), (39.6, '隐层特征'), (61.2, '单项预测')]:
-        f.text(x, 10.7, title, 8.15)
+        f.text(x, 10.7, title, 8.12, c='Sea' if x<20 else 'Sky' if x<50 else 'Ink',bold=True)
+    for x in [28.5,50.4]:
+        f.arrow((x-2.12,10.7),(x+2.12,10.7),'Muted',.63,size=1.17)
     for j in (0, 1, 3, 4, 2):  # Highlight h_3 and its incident edges last.
         for z in inputs:
             connection(f, z, hidden[j], 2.85, 2.85, j == 2)
@@ -127,6 +141,8 @@ def neural_network(f):
         f.text(*pos, rf'\(h_{j}\)', 8.8, c='white' if j == 3 else 'Ink')
     f.circ(output, 3.6, 'Ink')
     f.text(*output, r'\(\hat y\)', 10.4, c='white')
+    f.text(61.2, 44.4, r'\(U\) 或 \(R\)', 8.36, c='Muted')
+    f.box(LEFT, 57.68, SPAN, 8.61,'SkyLite!42')
     f.text(35.3, 62, r'\(h_j=\phi\bigl(b_j+\sum_i W_{ji}x_i\bigr)'
                        r'\qquad \hat y=b_0+\sum_j v_j h_j\)', 8.7)
     f.text(LEFT, 73.7, r'输入和节点数仅为示意。深色线连接隐层节点 \(h_3\)。', 7.95, 'west')
@@ -138,22 +154,34 @@ def gaussian_process(f, table):
     X = lambda x: left + x * width
     Y = lambda y: BOTTOM - (y + 1.5) / 3 * HEIGHT
     f.text(RIGHT, 10.7, r'响应 \(f\)', 8.15, 'west')
-    f.circ((89.2, 10.7), .98, 'Clay', 'white', .45)
+    f.circ((89.2, 10.7), 1.08, 'Clay', 'white', .45)
     f.text(91.2, 10.7, '训练点', 7.85, 'west')
     f.seg((103.4, 10.7), (108.4, 10.7), 'Sky', 1.04)
     f.text(109.9, 10.7, '后验均值', 7.85, 'west')
-    f.box(125.2, 9.42, 4.8, 2.56, 'SkyLite', 'Sky!50', .35)
+    f.box(125.2, 9.42, 4.8, 2.56, 'Sky!20', 'Sky!62', .42)
     f.text(131.4, 10.7, r'\(\mu\pm2\sigma\)', 8.25, 'west')
     lower = [(X(x), Y(lo)) for x, _, lo, _ in table]
     upper = [(X(x), Y(hi)) for x, _, _, hi in table]
-    f.poly(lower + upper[::-1], 'SkyLite')
+    f.poly(lower + upper[::-1], 'Sky!20')
     f.axis(left, TOP, width, HEIGHT, 0, 1, -1.5, 1.5,
-           [0, .2, .4, .6, .8, 1], [SignedTick(i / 2) for i in range(-3, 4)], 7.45)
+           [0, .2, .4, .6, .8, 1], [SignedTick(i / 2) for i in range(-3, 4)], 7.76)
+    precision_axes(f,X,Y,0,1,[i/2 for i in range(-3,4)],[.1,.3,.5,.7,.9])
+    f.hl(Y(0), X(0), X(1),'Muted',.49,'dash pattern=on 1.35mm off .75mm')
     for curve in (lower, upper):
-        f.line(curve, 'Sky!49', .38)
-    f.line([(X(x), Y(m)) for x, m, _, _ in table], 'Sky', 1.1)
+        f.line(curve, 'Sky!64', .50)
+    # Rug marks project the seven synthetic training points onto the input axis.
+    for i in SAMPLES:
+        f.vl(X(i/100), BOTTOM-1.38, BOTTOM-.18, 'Clay', .95)
+    mid=max((t for t in table if .41<t[0]<.7),key=lambda z:z[3]-z[2])
+    xm,ym=X(mid[0]),Y(mid[1])
+    upper_y=Y(mid[3])
+    f.hl(upper_y,xm-.80,xm+.80,'Sky',.66)
+    f.vl(xm,ym,upper_y,'Sky',.67,'densely dashed')
+    f.text(xm-1.12,upper_y+3.73,r'\(2\sigma\)',8.28,'east','Sky',
+           op='fill=Sky!20,inner sep=.09mm')
+    f.line([(X(x), Y(m)) for x, m, _, _ in table], 'Sky', 1.19)
     for i, y in SAMPLES.items():
-        f.circ((X(i / 100), Y(y)), 1.01, 'Clay', 'white', .54)
+        f.circ((X(i / 100), Y(y)), 1.12, 'Clay', 'white', .62)
     f.text(left + width / 2, 64.1, r'无量纲输入 \(x\)', 8.1)
     f.text(RIGHT, 73.7, '取 7 个合成样本，先验均值为 0，方差为 1。', 7.95, 'west')
     f.text(RIGHT, 79.2, '平方指数核长度尺度 0.14，观测噪声标准差 0.06。', 7.95, 'west')
@@ -251,9 +279,15 @@ def candidate_panel(f):
     # The shaded quadrant is the region weakly worse than Q in both criteria.
     f.box(left, TOP, width * (72 - 56) / 28, HEIGHT * (26 - 18) / 12, 'SeaLite')
     X, Y = f.axis(left, TOP, width, HEIGHT, 56, 84, 14, 26,
-                  range(56, 85, 4), range(14, 27, 2), 7.45)
+                  range(56, 85, 4), range(14, 27, 2), 7.76)
+    precision_axes(f,X,Y,56,84,range(14,27,2),range(58,84,4))
+    for t in range(60,84,4):
+        f.vl(X(t),TOP,BOTTOM,'Hair!53',.36,'densely dotted')
     f.text(LEFT, 10.7, 'DGI（越小越好）', 8.1, 'west')
-    f.legend(39.8, 10.7, 'SeaLite', 'Q 支配的区域', fs=7.9)
+    f.legend(39.8, 10.7, 'SeaLite', 'Q 支配的区域', fs=8.03)
+    f.box(39.8,9.48,4.4,2.44,'none','Sea',.48,'densely dashed')
+    f.text(55.7,50.5,'改善方向',7.9,'east','Muted',False,'fill=white,inner sep=.35mm')
+    f.arrow((57.1,47.5),(64.35,53.5),'Muted',.78,size=1.82)
     f.line([(X(56), Y(18)), (X(72), Y(18)), (X(72), Y(26))], 'Sea', .65,
            'dash pattern=on 1.4mm off .8mm')
     f.arrow((X(68) + 1.6, Y(21) + 1.85), (X(72) - 1.65, Y(18) - 1.9),
@@ -265,7 +299,7 @@ def candidate_panel(f):
         symbol(f, x, y, key)
         dx, dy, anchor = labels[key]
         f.text(x + dx, y + dy, f'{key} ({u}, {d})', 8.15, anchor, COLORS[key], True,
-               'fill=white,inner sep=.35mm' if key in ('P', 'Q') else '')
+               'fill='+('SeaLite' if key=='S' else 'white')+',inner sep=.35mm')
     f.text(left + width / 2, 64.1, r'UDI（\%，越大越好）', 8.1)
     f.text(LEFT, 73.7, 'Q 比 S 的 UDI 高 4 个百分点，DGI 低 3。', 7.95, 'west')
     f.text(LEFT, 79.2, r'热环境可接受时长占比均为 75\%，不计权。', 7.95, 'west')
@@ -274,8 +308,16 @@ def candidate_panel(f):
 def weight_panel(f, bounds, best):
     left, width = 83.5, 59.5
     ticks = [0, .2, .4, .6, .8, 1]
-    X, Y = f.axis(left, TOP, width, HEIGHT, 0, 1, 0, 1, ticks, ticks, 7.45)
-    f.text(RIGHT, 10.7, '归一化损失（越小越好）', 8.1, 'west')
+    X, Y = f.axis(left, TOP, width, HEIGHT, 0, 1, 0, 1, ticks, ticks, 7.76)
+    precision_axes(f,X,Y,0,1,ticks,[.1,.3,.5,.7,.9])
+    # A light fill ends exactly at the analytical lower envelope.
+    for key,l,r in zip(best,bounds,bounds[1:]):
+        x0,x1=X(float(l)),X(float(r))
+        f.poly([(x0,BOTTOM),(x0,Y(float(loss(key,l)))),
+                (x1,Y(float(loss(key,r)))),(x1,BOTTOM)],COLORS[key]+'Lite!78')
+    f.hl(Y(.2),X(0),X(1),'Hair!55',.36)
+    f.hl(BOTTOM,X(0),X(1),'Muted',.55)
+    f.text(RIGHT+.53, 10.7, '归一化损失（低者优先）', 8.0, 'west')
     for i, key in enumerate(best):
         x = 107.6 + 12.55 * i
         f.seg((x, 10.7), (x + 7.2, 10.7), COLORS[key], .88, PATTERNS[key])
@@ -283,7 +325,7 @@ def weight_panel(f, bounds, best):
         f.text(x + 8.5, 10.7, key, 8.1, 'west', COLORS[key], True)
     for w in bounds[1:-1]:
         x = X(float(w))
-        f.vl(x, TOP + 5.6, BOTTOM, 'Muted', .59, 'densely dashed')
+        f.vl(x, TOP + 5.02, BOTTOM, 'Muted', .68, 'densely dashed')
         f.text(x, TOP + 2.1, rf'\(w={w.numerator}/{w.denominator}\)', 8.2)
     for key in best:
         f.seg((X(0), Y(float(loss(key, F(0))))), (X(1), Y(float(loss(key, F(1))))),
@@ -292,9 +334,9 @@ def weight_panel(f, bounds, best):
     for key, l, r in zip(best, bounds, bounds[1:]):
         x0, x1 = X(float(l)), X(float(r))
         f.seg((x0, Y(float(loss(key, l)))), (x1, Y(float(loss(key, r)))),
-              COLORS[key], 1.58)
+              COLORS[key], 1.79)
         f.box(x0, 70.35, x1 - x0, 5.75, COLORS[key] + 'Lite')
-        f.text((x0 + x1) / 2, 73.2, key + ' 优先', 7.95, c=COLORS[key], bold=True)
+        f.text((x0 + x1) / 2, 73.2, key + ' 优先', 8.23, c=COLORS[key], bold=True)
     for w in bounds[1:-1]:
         f.circ((X(float(w)), Y(float(loss(winners(w)[0], w)))), 1.02, 'white', 'Ink', .85)
     for key, x, y in [('P', .945, .851), ('Q', .919, .465), ('R', .055, .851)]:

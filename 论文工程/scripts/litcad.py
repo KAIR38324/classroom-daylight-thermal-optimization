@@ -35,9 +35,9 @@ from cadplates import Plate, WIDTH, DEST, BP
 from ink import Fig, fmt
 
 # The same black/blue and ochre accents as the other thesis figures.
-COL={'K':'171E21','I':'20333F','G':'465660','T':'737F85','L':'9AA9B0',
-     'B':'176789','O':'A85B16','P':'E7ECEE','F':'F3F5F5',
-     'V':'DCEAF1','J':'FAECD7','W':'FFFFFF'}
+COL={'K':'10191F','I':'1B303E','G':'394C55','T':'66737A','L':'85959D',
+     'B':'145C7D','O':'9D4E10','P':'E6EBED','F':'D3DCE0',
+     'V':'C8DFEA','J':'F5E4C6','W':'FFFFFF'}
 PAT={'dash':(1.30,.67),'fine':(.74,.58),'grid':(2.4,.64,.40,.64)}
 # Display order doubles as native vector layer order.
 PENS={
@@ -252,7 +252,7 @@ LEFT,RIGHT=0.64,76.10
 UPPER,LOWER=0.,50.42
 
 def survey_dot(p,x,y):
-    p.circle(x,y,.87,'B',.14)
+    p.circle(x,y,.87,'B',.168,'W')
     p.circle(x,y,.48,'B',.085,'B')
 
 def array_3_by_3(p,xs,ys,title):
@@ -270,10 +270,10 @@ def ribbon(p,a,b,y):
     with p.group('A-GLAZ','侧窗的简化表示'):
         p.line(a,y-.51,b,y-.51,'T',.105)
         p.line(a,y+.51,b,y+.51,'T',.105)
-        for dy in (-.17,.17):p.line(a,y+dy,b,y+dy,'G',.15)
+        for dy in (-.20,.20):p.line(a,y+dy,b,y+dy,'G',.147)
         for i in (1,2,3):
             x=a+(b-a)*i/4
-            p.line(x,y-.40,x,y+.40,'K',.27)
+            p.rect(x-.185,y-.412,x+.185,y+.412,'K',.135,'F')
 
 def teaching_plan(p,x,y,double=True):
     l,r=x+10.64,x+58.10
@@ -325,7 +325,11 @@ def vertical_plane(p,x,y):
     t,h=y+15.12,y+32.59
     with p.group('A-FURN','黑板框及下缘'):
         p.rect(a,t,b,h,'K',.31)
-        p.rect(a+.56,t+.56,b-.56,h-.56,'G',.15)
+        p.rect(a+.56,t+.56,b-.56,h-.56,'G',.152,'P')
+        for xx,k in ((a,1),(b,-1)):
+            for yy,n in ((t,1),(h,-1)):
+                p.line(xx,yy,xx+.56*k,yy+.56*n,'G',.147)
+        p.line(a+.65,t+.86,b-.65,t+.86,'T',.106)
         p.rect(a-.18,h,b+.18,h+.50,'G',.14)
         p.line(a+.70,h+.62,b-.70,h+.62,'K',.17)
     array_3_by_3(p,[a+2.11,(a+b)/2,b-2.11],[t+2.11,(t+h)/2,h-2.11],'黑板面 9 个测点')
@@ -343,10 +347,14 @@ def desk_columns(p,x,y):
         for j in range(5):
             cx=x+21.49+7.03*j
             with p.group('A-FURN',f'列分组示意 {i+1}，课桌 {j+1}'):
-                p.rect(cx-1.15,cy-1.76,cx+1.15,cy+1.76,'K',.167)
-                p.path([(cx+2.91,cy-1.07),(cx+1.63,cy-1.07),
-                        (cx+1.63,cy+1.07),(cx+2.91,cy+1.07)],'G',.125)
-                p.line(cx+3.06,cy-1.14,cx+3.06,cy+1.14,'K',.228)
+                p.rect(cx-1.15,cy-1.76,cx+1.15,cy+1.76,'K',.192)
+                p.line(cx-.79,cy-1.38,cx-.79,cy+1.38,'T',.109)
+                p.path([(cx+2.91,cy-1.07),(cx+1.89,cy-1.07),
+                        (cx+1.60,cy-.82),(cx+1.60,cy+.82),
+                        (cx+1.89,cy+1.07),(cx+2.91,cy+1.07)],
+                       'G',.13,closed=True,fill='P')
+                p.path([(cx+2.86,cy-1.13),(cx+3.09,cy-.87),
+                        (cx+3.09,cy+.87),(cx+2.86,cy+1.13)],'K',.225)
         with p.group('A-MEASURE',f'课桌列 {i+1}'):
             p.rect(x+19.10,cy-2.53,x+53.91,cy+2.53,'B' if i in (0,3) else 'T',
                    .205 if i in (0,3) else .13,dash='dash')
@@ -363,16 +371,20 @@ def side_desk(p,x,b,t,chair=True):
     with p.group('A-FURN','桌椅剖立面示意'):
         p.rect(x-2.13,t,x+2.13,t+.34,'K',.174,'K')
         p.path([(x-1.79,t+.34),(x-1.79,t+1.39),
-                (x+1.76,t+1.39),(x+1.76,t+.34)],'G',.135)
+                (x+1.76,t+1.39),(x+1.76,t+.34)],'G',.15,closed=True,fill='P')
+        p.line(x-1.72,t+1.03,x+1.69,t+1.03,'T',.109)
         for u in (x-1.47,x+1.45):
-            p.line(u,t+1.39,u,b,'K',.20)
-            p.line(u-.23,b-.22,u+.23,b-.22,'K',.17)
+            p.rect(u-.125,t+1.39,u+.125,b,'K',.125)
+            p.line(u-.29,b-.27,u+.29,b-.27,'K',.17)
         if chair:
             seat=b-.592*(b-t)
             p.rect(x+2.52,seat,x+5.91,seat+.29,'G',.15,'P')
             p.path([(x+3.06,b),(x+3.24,seat+.29)],'G',.175)
             p.path([(x+5.73,b),(x+5.43,seat+.29),(x+6.03,t+.78)],'G',.19)
-            p.line(x+5.77,t+1.75,x+6.12,t+.46,'K',.34)
+            p.path([(x+5.77,t+1.78),(x+6.12,t+.46),
+                    (x+6.20,t+.21)],'K',.336)
+            for xx in (x+3.06,x+5.73):
+                p.line(xx-.19,b-.19,xx+.19,b-.19,'G',.135)
 
 def seated_reader(p,x,y):
     # A generic side profile is drawn only to locate a seated sight line.
@@ -411,7 +423,10 @@ def sightlines(p,x,y):
     with p.group('A-UNDER','侧窗投影'):
         a,b=x+15.86,x+29.26
         p.rect(a,y+15.34,b,y+32.45,'T',.14)
-        p.rect(a+.49,y+15.83,b-.49,y+31.95,'L',.108)
+        p.rect(a+.49,y+15.83,b-.49,y+31.95,'L',.118,fill='P')
+        p.line((a+b)/2+.36,y+15.83,(a+b)/2+.36,y+31.95,'T',.103)
+        p.line(a+.49,y+19.39,b-.49,y+19.39,'T',.106)
+        p.line(a-.12,y+32.71,b+.12,y+32.71,'G',.124)
         p.line((a+b)/2,y+15.83,(a+b)/2,y+31.95,'T',.13)
         p.line(a+.49,y+19.01,b-.49,y+19.01,'T',.13)
         p.line(a+2.37,y+23.13,a+4.10,y+21.52,'L',.10)
@@ -476,7 +491,10 @@ def cropped_wall(p,x,y,head,sill,focus):
     with p.group('A-DETAIL' if focus else 'A-GLAZ','采光口'):
         p.rect(g-.55,h,g+.55,h+.58,c,.20,'V' if focus else '')
         p.rect(g-.55,s-.58,g+.55,s,c,.20,'V' if focus else '')
-        for r in (-.195,.195):p.line(g+r,h+.58,g+r,s-.58,c,.227 if focus else .151)
+        for r in (-.23,.23):p.line(g+r,h+.58,g+r,s-.58,c,.247 if focus else .169)
+        p.line(g-.64,h+.73,g+.64,h+.73,c,.134)
+        p.line(g-.64,s-.73,g+.64,s-.73,c,.134)
+        p.line(g-.93,s-.195,g-.57,s-.195,'G',.14)
         if focus:
             p.line(v+.07,s-.19,v+1.01,s-.19,c,.23)
             p.line(u-.46,s-.19,u+.07,s-.19,c,.23)
@@ -490,7 +508,7 @@ def note(p,x,y,tip,elbow,end,txt):
     bx,by=elbow
     with p.group('A-ANNO',txt):
         p.path([(x+ax,y+ay),(x+bx,y+by),(x+end,y+by)],'G',.14)
-        p.circle(x+ax,y+ay,.184,'G',.09,'G')
+        p.circle(x+ax,y+ay,.217,'G',.09,'G')
         p.label(x+(bx+end)/2,y+by-1.77,txt,7.36,c='G')
 
 def admission(p,x,y,faces,expected):
@@ -549,6 +567,7 @@ def window_panel(p,x,y,key):
         with p.group('A-PROFILE','百叶上框'):
             p.rect(x+11.56,y+12.77,x+15.98,y+13.62,'G',.18,'P')
             p.line(x+13.31,y+13.62,x+13.31,y+30.56,'T',.109)
+            p.line(x+12.07,y+13.18,x+15.42,y+13.18,'G',.119)
         faces.append(box(11.56,12.77,15.98,13.62))
         for j in range(5):
             v=17.60+3.32*j

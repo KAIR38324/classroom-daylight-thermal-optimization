@@ -50,8 +50,8 @@ assert CUT==SOUTH[1]+SW/2==NORTH[1]+NW/2 and abs(CUT-X[1])<200
 assert NORTH[0]==W-NORTH[-1]-NW and SOUTH[0]==W-SOUTH[-1]-SW
 
 # Colour used only for a small number of reference marks. Physical pen sizes in mm.
-PAL={'K':'15191C','G':'4A5054','T':'777E82','L':'9BA1A4',
-     'B':'164F70','P':'EFF1F2','F':'E2E5E7','W':'FFFFFF'}
+PAL={'K':'15191C','G':'3F484E','T':'68747A','L':'929CA1',
+     'B':'164F70','P':'EDF2F4','F':'D6DEE1','W':'FFFFFF'}
 LAYERS={
     'A-CUT':       ('剖切轮廓','K',.50),
     'A-HATCH':     ('断面填充','G',.12),
@@ -139,19 +139,21 @@ class Plate:
     def hatch(self,l,t,r,b,step=1.12):
         # Draft the hatch separately from its enclosing heavy contour. No bitmap fills.
         with self.group('A-HATCH',self.title):
+            # A mild section tone survives reduction, with a true hatch above it.
+            self.rect(l,t,r,b,'',.09,fill='F')
             start=(l+t)//step+1
             for i in range(int(start),int((r+b)/step)+1):
                 v=i*step
                 a=(max(l,v-b),min(b,v-l))
                 z=(min(r,v-t),max(t,v-r))
                 if dist(a,z)>.18:
-                    self.path([a,z],'G',.115)
-    def cut(self,l,t,r,b,lw=.48):
+                    self.path([a,z],'G',.133)
+    def cut(self,l,t,r,b,lw=.53):
         with self.group('A-CUT',self.title):
             self.hatch(l,t,r,b)
             self.rect(l,t,r,b,'K',lw)
             self.cut_areas.append(((l,t),(r,t),(r,b),(l,b)))
-    def cut_outline(self,boxes,corners,lw=.48):
+    def cut_outline(self,boxes,corners,lw=.53):
         # Adjoining cut parts are hatched continuously with no false seam.
         with self.group('A-CUT',self.title):
             for box in boxes:self.hatch(*box)
@@ -358,6 +360,7 @@ class Plate:
             ent.set_pattern_fill('ANSI31',scale=1.12*S/2**.5/3.175)
             ent.paths.add_polyline_path([self.model(p) for p in corners],is_closed=True)
             ent.dxf.true_color=dxf_rgb('G')
+            ent.bgcolor=tuple(bytes.fromhex(PAL['F']))
         def attr(m,c,w,d=''):
             a={'layer':m.layer,'lineweight':lw(w)}
             if c=='K':
@@ -509,6 +512,8 @@ def schedule(p):
             p.line(123.65,y+3.5,144.61,y+3.5,'K',.14)
             for i,(k,v) in enumerate(rows):
                 ty=y+7.05*(i+1)
+                if i:
+                    p.line(123.65,ty-3.53,144.61,ty-3.53,'L',.095)
                 if len(k)==1:keymark(p,126.85,ty,k,1.79)
                 else:p.label(126.85,ty,k,7.3)
                 p.label(137.16,ty,v,7.12 if len(k)>1 else 7.45)
@@ -520,10 +525,11 @@ def plan_window(p,a,b,y,tag):
         p.line(a,y-1,b,y-1,'G',.15)
         p.line(a,y+1,b,y+1,'G',.15)
         for x1,x2 in ((a+.55,mid-.29),(mid+.29,b-.55)):
-            p.line(x1,y-.27,x2,y-.27,'K',.16)
-            p.line(x1,y+.27,x2,y+.27,'K',.16)
+            p.line(x1,y-.32,x2,y-.32,'K',.175)
+            p.line(x1,y,x2,y,'T',.105)
+            p.line(x1,y+.32,x2,y+.32,'K',.175)
         for x1,x2 in ((a,a+.55),(mid-.29,mid+.29),(b-.55,b)):
-            p.rect(x1,y-.47,x2,y+.47,'K',.16)
+            p.rect(x1,y-.49,x2,y+.49,'K',.185,'F')
     with p.group('A-ANNO-TEXT',tag):
         p.label((a+b)/2,y-(3.02 if tag=='C1' else 4.26),tag,7.25)
 
@@ -555,7 +561,11 @@ def plan_walls(p):
         with p.group('A-SWING','M1 向外廊开启'):
             p.arc(hinge,nt,DW/S,90*i,90*(i+1),'G',.15)
         with p.group('A-GLAZ','M1 门扇与门框'):
-            p.rect(hinge,nt-DW/S,hinge+.40*k,nt,'K',.21)
+            p.rect(hinge,nt-DW/S,hinge+.40*k,nt,'K',.215,'P')
+            # Hinge pin and lever at the free end of the leaf.
+            p.circle(hinge+.20*k,nt,.225,'K',.12,'F')
+            p.path([(hinge+.40*k,nt-8.03),(hinge+1.02*k,nt-8.03),
+                    (hinge+1.02*k,nt-7.05)],'K',.169)
             for x,z in ((a,1),(b,-1)):
                 p.path([(x,nt),(x+.47*z,nt),(x+.47*z,nt+.87),
                         (x+.28*z,nt+.87),(x+.28*z,top),(x,top)],'K',.17)
@@ -601,15 +611,18 @@ def plan_furniture(p):
             x,y=p.at(mx,my)
             name='PLAN_DESK_400x600'+('_KEY' if (i,j) in REF else '')
             with p.group('A-FURN',f'第{i+1}排第{j+1}列',(name,(mx,my))):
-                p.rect(x-2,y-3,x+2,y+3,'K',.185)
+                p.rect(x-2,y-3,x+2,y+3,'K',.21)
                 if (i,j) not in REF:
-                    p.line(x-1.49,y-2.45,x-1.49,y+2.45,'T',.105)
+                    p.path([(x-1.15,y-2.46),(x-1.53,y-2.46),(x-1.53,y+2.46),
+                            (x-1.15,y+2.46)],'T',.119)
                 # Seat and backrest are clear of the next desktop.
                 p.path([(x+5.34,y-1.7),(x+2.93,y-1.7),(x+2.53,y-1.3),
                         (x+2.53,y+1.3),(x+2.93,y+1.7),(x+5.34,y+1.7)],
-                       'G',.14)
+                       'G',.145,closed=True,fill='P')
+                p.path([(x+4.91,y-1.70),(x+5.17,y-1.22),(x+5.17,y+1.22),
+                        (x+4.91,y+1.70)],'G',.127)
                 p.path([(x+5.06,y-1.82),(x+5.54,y-1.47),(x+5.54,y+1.47),
-                        (x+5.06,y+1.82)],'K',.295)
+                        (x+5.06,y+1.82)],'K',.289)
             if (i,j) in REF:keymark(p,x,y,REF[i,j])
 
 def pair_edges():
@@ -694,7 +707,11 @@ def section_projection(p):
     a,z=x(3110),x(4490)
     with p.group('A-FURN','西墙黑板投影'):
         p.path([(a,b),(l,b),(l,u),(r,u),(r,b),(z,b)],'K',.25)
-        p.rect(l+.53,u+.53,r-.53,b-.53,'G',.13)
+        p.rect(l+.53,u+.53,r-.53,b-.53,'G',.157,'P')
+        # The frame mitres describe the projected outline, not a mobile panel.
+        for xx,k in ((l,1),(r,-1)):
+            for yy,j in ((u,1),(b,-1)):
+                p.line(xx,yy,xx+.53*k,yy+.53*j,'G',.125)
         p.line(l-.08,b+.26,a,b+.26,'G',.115)
         p.line(z,b+.26,r+.08,b+.26,'G',.115)
     with p.group('A-FURN','讲桌投影'):
@@ -715,7 +732,7 @@ def section_projection(p):
                 p.line(cx+1.38*k,y(440),cx+1.54*k,y(0),'G',.18)
             # Section through the desk top and visible frame.
             p.rect(cx-3,y(750),cx+3,y(708),'K',.19,'K')
-            p.rect(cx-2.47,y(708),cx+2.47,y(560),'K',.155)
+            p.rect(cx-2.47,y(708),cx+2.47,y(560),'K',.168,'P')
             p.line(cx-2.47,y(598),cx+2.47,y(598),'G',.11)
             for k in (-1,1):
                 p.rect(cx+2.22*k-.135,y(560),cx+2.22*k+.135,y(0),'K',.14)
@@ -763,17 +780,26 @@ def elevation_window(p,s):
     mid=(l+r)/2
     t,b,m=p.py(SH),p.py(SS),p.py(SM)
     with p.group('A-GLAZ','C1 南向窗，洞口宽 1450 高 2100',('ELEV_C1',(s,SS))):
-        p.rect(l,t,r,b,'K',.295)
+        p.rect(l,t,r,b,'K',.345)
+        for xx,k in ((l,1),(r,-1)):
+            for yy,j in ((t,1),(b,-1)):
+                p.line(xx,yy,xx+.64*k,yy+.64*j,'G',.13)
         for x1,x2 in ((l+.64,mid-.34),(mid+.34,r-.64)):
             for y1,y2 in ((t+.64,m-.34),(m+.34,b-.64)):
                 p.rect(x1,y1,x2,y2,'K',.185)
-                p.rect(x1+.34,y1+.34,x2-.34,y2-.34,'G',.118)
+                p.rect(x1+.36,y1+.36,x2-.36,y2-.36,'G',.132,'P')
+                p.line(x1+.39,y1+.47,x2-.39,y1+.47,'T',.14)
+                p.line(x1+.47,y1+.47,x1+.47,y2-.39,'T',.14)
             # A conventional pair of reflection strokes, not an opening symbol.
             x=(x1+x2)/2
             y=m+6.7
-            p.line(x-1.18,y+1.32,x+1.18,y-1.32,'T',.126)
-            p.line(x-.23,y+1.22,x+1.22,y-.41,'T',.126)
-        p.line(l-.36,b+.39,r+.36,b+.39,'K',.18)
+            p.line(x-1.51,y+1.75,x+1.51,y-1.75,'T',.14)
+            p.line(x-.61,y+1.54,x+1.47,y-.87,'T',.14)
+            p.line(x-1.36,y+.66,x+.38,y-1.35,'T',.114)
+            p.line(x-.68,t+2.97,x+.39,t+1.77,'T',.12)
+            p.line(x-.05,t+2.99,x+.61,t+2.25,'T',.115)
+        p.line(l-.36,b+.39,r+.36,b+.39,'K',.234)
+        p.line(l-.16,b+.69,r+.16,b+.69,'T',.125)
         p.line(l-.36,b+.39,l-.36,b,'K',.15)
         p.line(r+.36,b+.39,r+.36,b,'K',.15)
 
@@ -782,7 +808,9 @@ def elevation():
     x,y=p.px,p.py
     l,r=x(-T),x(W+T)
     with p.group('A-PROFILE','南立面外轮廓及楼板边缘'):
-        p.rect(l,y(H+160),r,y(-160),'K',.38)
+        p.rect(l,y(H+160),r,y(-160),'K',.425)
+        p.line(l,y(H+48),r,y(H+48),'T',.125)
+        p.line(l,y(-52),r,y(-52),'T',.125)
         p.line(l,y(H),r,y(H),'K',.215)
         p.line(l,y(0),r,y(0),'K',.215)
     for s in SOUTH:

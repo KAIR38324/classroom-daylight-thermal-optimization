@@ -42,9 +42,11 @@ class Fig:
     def text(self,x,y,s,fs=8.4,anchor='center',c='Ink',bold=False,op=''):
         self.put(r'\node[font={\dfont{'+str(fs)+'}'+(r'\bfseries' if bold else '')+'},align=center,inner sep=0pt,outer sep=0pt,anchor='+anchor+',text='+c+(','+op if op else '')+'] at '+pt((x,y))+' {'+s+'};')
     def head(self,x,y,tag,title,w=69.8):
-        self.text(x,y,tag,9.2,'west','Sky',True)
-        self.text(x+5.3,y,title,9.1,'west','Ink',True)
-        self.seg((x,y+3.5),(x+w,y+3.5),'Hair',.42)
+        self.box(x,y-1.87,3.96,3.96,'Ink')
+        self.text(x+1.98,y-.04,tag,8.8,'center','white',True)
+        self.text(x+5.7,y+.04,title,9.0,'west','Ink',True)
+        self.seg((x,y+3.47),(x+w,y+3.47),'Hair',.38)
+        self.seg((x,y+3.47),(x+3.96,y+3.47),'Ink',.84)
     def node(self,p,s,color='Sky',r=2.25,fs=8):
         self.circ(p,r,color,'white',.55)
         self.text(*p,s,fs,'center','white',True)
@@ -85,11 +87,12 @@ class Fig:
         def Y(t):return y+h-(t-yl)/(yh-yl)*h
         for q in yt:
             yy=Y(q)
-            self.hl(yy,x,x+w,'Pale' if q else 'Hair',.5)
+            self.hl(yy,x,x+w,'Pale' if q else 'Hair',.41)
+            self.hl(yy,x-.92,x,'Muted',.45)
             self.text(x-1.9,yy,str(q),fs,'east','Muted')
         for q in xt:
             xx=X(q)
             self.vl(xx,y+h,y+h+.92,'Hair',.4)
             self.text(xx,y+h+3.4,str(q),fs,'center','Muted')
-        self.line([(x,y),(x,y+h),(x+w,y+h)],'Muted',.48)
+        self.line([(x,y),(x,y+h),(x+w,y+h)],'Ink',.58)
         return X,Y

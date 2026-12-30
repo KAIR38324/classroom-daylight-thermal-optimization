@@ -445,8 +445,11 @@ def sunlight(p,s,g):
         with p.group('A-UNDER',f'第 {i+1} 窗投影'):
             p.rect(g.x(a),g.y(top),g.x(b),g.y(u),'',.10,fill='J')
         with p.group('A-LIGHT',f'第 {i+1} 窗直射带边界'):
-            p.line(g.x(a),g.y(u),g.x(b),g.y(u),'O',.178)
-            if top==v:p.line(g.x(a),g.y(v),g.x(b),g.y(v),'O',.178)
+            p.line(g.x(a),g.y(u),g.x(b),g.y(u),'O',.214)
+            if top==v:p.line(g.x(a),g.y(v),g.x(b),g.y(v),'O',.214)
+            # Continuous lateral limits are the true projections of the jambs.
+            for xx in (a,b):
+                p.line(g.x(xx),g.y(u),g.x(xx),g.y(top),'T',.105)
 
 def hatch_patch(p,g,a,b,u,v):
     # One clipping operation in actual model mm. The same strokes therefore
@@ -471,9 +474,11 @@ def furniture(p,s,g):
         if not g.detail:
             with p.group('A-FURN',name+'座椅'):
                 def chair(u,v):return g.at(desk.x+u,desk.y+v)
-                p.path([chair(532,-170),chair(263,-170),chair(263,170),chair(532,170)],
-                       'T',.125)
-                p.line(*chair(553,-171),*chair(553,171),'G',.225)
+                p.path([chair(535,-170),chair(298,-170),chair(255,-124),
+                        chair(255,124),chair(298,170),chair(535,170)],'G',.129)
+                p.path([chair(503,-177),chair(559,-135),chair(559,135),
+                        chair(503,177)],'G',.234)
+                p.line(*chair(490,-125),*chair(490,125),'T',.11)
 
 def shell(p,g):
     with p.group('A-CUT','教室净边界'):
@@ -484,8 +489,14 @@ def shell(p,g):
                        [DOORS[0]]+list(NORTH)+[DOORS[1],W]):
             p.line(*g.at(a,D),*g.at(b,D),'K',.42)
     with p.group('A-GLAZ','窗洞及门洞'):
-        for a in SOUTH:p.line(*g.at(a,0),*g.at(a+SW,0),'B',.222)
-        for a in NORTH:p.line(*g.at(a,D),*g.at(a+NW,D),'G',.164)
+        for a in SOUTH:
+            p.line(*g.at(a,0),*g.at(a+SW,0),'B',.248)
+            for xx in (a,a+SW):
+                p.line(*g.at(xx,-58),*g.at(xx,58),'K',.171)
+        for a in NORTH:
+            p.line(*g.at(a,D),*g.at(a+NW,D),'G',.164)
+            p.line(*g.at(a,D-51),*g.at(a+NW,D-51),'T',.107)
+            p.line(*g.at(a+NW/2,D-65),*g.at(a+NW/2,D+13),'K',.182)
         for a in DOORS:p.line(*g.at(a,D),*g.at(a+DW,D),'T',.122)
     with p.group('A-FURN','西墙黑板'):
         p.line(*g.at(62,1700),*g.at(62,5900),'K',.456)
@@ -549,7 +560,7 @@ def local_detail(p,s):
     l,r=g.x(SOUTH[2]),g.x(SOUTH[2]+SW)
     a,b=g.x(d.x0),g.x(d.x1)
     with p.group('A-HEAD','C 桌局部图标题'):
-        p.label(l,72.67,'C 桌局部平面',7.75,'west','I',True)
+        p.label(l,72.67,'C 桌局部平面',7.82,'west','I',True)
         p.label(r,72.67,'1:40',7.40,'east','G')
     with p.group('A-GLAZ','第三窗洞口投影'):
         p.line(l,DET_Y,r,DET_Y,'B',.25)
@@ -574,8 +585,8 @@ def local_detail(p,s):
         p.line(at,y1,at,stop,'K',.15)
         for yy in (y1,stop):
             p.line(b+.38,yy,at+.87,yy,'K',.133)
-            p.line(at-.69,yy+.69,at+.69,yy-.69,'K',.258)
-        p.label(at+1.83,(y1+stop)/2,str(round(lit_length)),7.22,c='K',rot=90)
+            p.line(at-.72,yy+.72,at+.72,yy-.72,'K',.282)
+        p.label(at+1.83,(y1+stop)/2,str(round(lit_length)),7.29,c='K',rot=90)
         p.dim=0
         p.label(r-3.66,g.y(s.near)-1.67,'近界',7.06,c='O')
     with p.group('A-HEAD','直射带及 C 桌进深'):
@@ -583,7 +594,8 @@ def local_detail(p,s):
         p.label(a,72.67,'进深方向尺寸',7.75,'west','I',True)
         p.label(b,72.67,'mm',7.40,'east','G')
         p.line(a,75.38,b,75.38,'L',.12)
-        p.line(a,92.57,b,92.57,'L',.12)
+        p.line(a,84.03,b,84.03,'L',.092)
+        p.line(a,92.57,b,92.57,'G',.15)
         for i,(label,value) in enumerate([('近界距窗',s.near),('远界距窗',s.far),
                                           ('C 桌受照进深',lit_length)]):
             v=(79.78,88.04,97.56)[i]
